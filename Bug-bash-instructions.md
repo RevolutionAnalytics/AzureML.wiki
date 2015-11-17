@@ -1,4 +1,5 @@
 
+# First things first
 
 ## 1. Getting started
 
@@ -40,6 +41,7 @@ If you have any doubt as to the location of `~/", try:
 [1] "C:/Users/adevries/Documents/"
 ```
 
+# Work with AzureML datasets
 
 ## 4. Download an AzureML dataset to your workspace
 
@@ -56,3 +58,13 @@ d <- datasets(ws)
 dat <- download.datasets(d, "Movie Ratings")
 head(dat)
 ```
+
+# Publish an R script as an AzureML API endpoint
+
+## 4. Publish an API endpoint
+
+You can publish any R function as an API endpoint in AzureML.
+
+* Read the help for `?publish`
+
+
