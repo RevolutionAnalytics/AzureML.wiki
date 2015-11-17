@@ -1,7 +1,7 @@
 
-# First things first
+# Getting started
 
-## 1. Getting started
+## 1. Installing the package
 
 To install the package directly from github, use:
 
