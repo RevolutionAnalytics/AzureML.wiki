@@ -1,6 +1,6 @@
-Welcome to the AzureML wiki!
 
-# Getting started
+
+## 1. Getting started
 
 To install the package directly from github, use:
 
@@ -10,13 +10,13 @@ if(!require("devtools")) install.packages("devtools")
 devtools::install_github("RevolutionAnalytics/AzureML")
 ```
 
-# Find your AzureML credentials
+## 2. Find your AzureML credentials
 
 To use any of the functions, you need your AzureML credentials. To find these, read the vignette [Getting Started with the AzureML Package](https://htmlpreview.github.io/?https://github.com/RevolutionAnalytics/AzureML/blob/master/vignettes/getting_started.html).
 
 You will need these credentials to use the function `workspace()`. This function sets up your credentials in R and allows you to use all of the other functions in the package.
 
-# Create a json file with your credentials
+## 3. Create a json file with your credentials
 
 The easiest way to use the `workspace()` function is to create a json file in the location `~/.azureml/settings.json`
 
@@ -29,7 +29,30 @@ Copy the following and modify with your own credentials:
 "api_endpoint"        : "",
 "management_endpoint" : ""
 }}
+```
 
 Then save the file at `~/.azureml/settings.json`.  On windows, save the file at `C:\Users\<yourname>\Documents\.azureml`
 
+If you have any doubt as to the location of `~/", try:
+
+```r
+> path.expand("~/")
+[1] "C:/Users/adevries/Documents/"
+```
+
+
+## 4. Download an AzureML dataset to your workspace
+
+Try:
+
+* Read the help for `?workspace`, `?datasets` and `?download.datasets`
+* Create a workspace object
+* Getting a listing of available datasets in your workspace
+* Download a specific dataset from AzureML as a data frame
+
+```r
+ws <- workspace()
+d <- datasets(ws)
+dat <- download.datasets(d, "Movie Ratings")
+head(dat)
 ```
