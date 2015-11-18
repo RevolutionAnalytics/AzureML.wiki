@@ -78,7 +78,7 @@ set.seed(1)
 test_idx = sample.int(nrow(diamonds), 30000)
 train_idx = sample(setdiff(seq(1, nrow(diamonds)), test_idx), 500)
 train <- diamonds[train_idx, ]
-test  <- diamonds[test_idx, 500), ]
+test  <- diamonds[test_idx, ]
 
 model <- glm(price ~ carat + clarity + color + cut - 1, data = train, 
              family = Gamma(link = "log"))
