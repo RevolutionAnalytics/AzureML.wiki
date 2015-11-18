@@ -118,7 +118,6 @@ Now that you've published an API, you can send data for scoring by using the fun
 To consume the model you published in the previous section, try:
 
 ```r
-Sys.sleep(3) # Allow the webservice to initialize
 results <- consume(ep, test)$ans
 plot(results ~ test$price)
 
