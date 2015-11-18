@@ -74,8 +74,8 @@ Here is a more complicated example showing how to create a function that takes o
 library(rpart)
 data(diamonds, package="ggplot2")
 set.seed(1)
-test_idx = sample.int(nrow(diamonds), 30000)
-train_idx = sample(setdiff(seq(1, nrow(diamonds)), test_idx), 500)
+train_idx = sample.int(nrow(diamonds), 30000)
+test_idx = sample(setdiff(seq(1, nrow(diamonds)), test_idx), 500)
 train <- diamonds[train_idx, ]
 test  <- diamonds[test_idx, ]
 
