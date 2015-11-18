@@ -74,8 +74,11 @@ Here is a more complicated example showing how to create a function that takes o
 library(ggplot2)
 library(rpart)
 
-train <- diamonds[sample.int(nrow(diamonds), 30000), ]
-test  <- diamonds[sample(nrow(diamonds), 500), ]
+set.seed(1)
+test_idx = sample.int(nrow(diamonds), 30000)
+train_idx = sample(setdiff(seq(1, nrow(diamonds)), test_idx), 500)
+train <- diamonds[train_idx, ]
+test  <- diamonds[test_idx, 500), ]
 
 model <- glm(price ~ carat + clarity + color + cut - 1, data = train, 
              family = Gamma(link = "log"))
@@ -102,9 +105,7 @@ predictDiamonds <- function(x){
 
 ws <- workspace()
 ep <- publishWebService(ws, fun = predictDiamonds, name = "diamonds",
-                  inputSchema = test,
-                  data.frame = TRUE
-)
+                  inputSchema = test)
 ```
 
 ## 6. Consume the model from R
@@ -121,7 +122,14 @@ Sys.sleep(3) # Allow the webservice to initialize
 results <- consume(ep, test)$ans
 plot(results ~ test$price)
 
-deleteWebService(ws, "diamonds") # Delete service
+# Compare the AzureML results with locally computed ones:
+crossprod(predictDiamonds(test) - results)
+
+```
+
+Delete this example web service when you're done if you wish:
+```r
+deleteWebService(ws, "diamonds")
 ```
 
 # Reporting issues and problems
