@@ -97,7 +97,7 @@ predictDiamonds <- function(x){
                       levels = levels(diamondLevels$clarity), ordered = TRUE)
   x$color   <- factor(x$color,   
                       levels = levels(diamondLevels$color), ordered = TRUE)
-  exp(predict(model, newdata = x))
+  predict(model, newdata = x, type="response")
 }
 
 # Publish the service
@@ -118,7 +118,9 @@ To consume the model you published in the previous section, try:
 
 ```r
 results <- consume(ep, test)$ans
-plot(results ~ test$price)
+
+# A summary of the relative prediction errors:
+summary((results - test$price) / test$price)
 
 # Compare the AzureML results with locally computed ones:
 crossprod(predictDiamonds(test) - results)
