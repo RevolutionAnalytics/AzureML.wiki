@@ -57,11 +57,11 @@ dat <- download.datasets(d, "Movie Ratings")
 head(dat)
 ```
 
-# Publish an R script as an AzureML API endpoint
+# Publish an R script as an AzureML Web Service
 
-## 5. Publish an API endpoint
+## 5. Publish a Web Service
 
-You can publish any R function as an API endpoint in AzureML.
+You can publish almost any R function as a web service in AzureML, subject to some input/output constraints.
 
 * Read the help for `?publish`
 * Try some of the examples in `?publish` or `?consume`
