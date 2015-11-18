@@ -75,7 +75,7 @@ library(rpart)
 data(diamonds, package="ggplot2")
 set.seed(1)
 train_idx = sample.int(nrow(diamonds), 30000)
-test_idx = sample(setdiff(seq(1, nrow(diamonds)), test_idx), 500)
+test_idx = sample(setdiff(seq(1, nrow(diamonds)), train_idx), 500)
 train <- diamonds[train_idx, ]
 test  <- diamonds[test_idx, ]
 
