@@ -26,9 +26,7 @@ Copy the following and modify with your own credentials:
 ```json
 {"workspace":{
 "id"                  : "Add your id here",
-"authorization_token" : "Add your authorisation token here",
-"api_endpoint"        : "",
-"management_endpoint" : ""
+"authorization_token" : "Add your authorisation token here"
 }}
 ```
 
