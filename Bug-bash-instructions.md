@@ -91,12 +91,14 @@ plot(exp(predict(model, test)) ~ test$price)
 # Create a function to publish. The function takes care of converting characters correctly to factors
 
 predictDiamonds <- function(x){
-  x$cut     <- factor(x$cut,     levels = levels(diamondLevels$cut), ordered = TRUE)
-  x$clarity <- factor(x$clarity, levels = levels(diamondLevels$clarity), ordered = TRUE)
-  x$color   <- factor(x$color,   levels = levels(diamondLevels$color), ordered = TRUE)
+  x$cut     <- factor(x$cut,     
+                      levels = levels(diamondLevels$cut), ordered = TRUE)
+  x$clarity <- factor(x$clarity, 
+                      levels = levels(diamondLevels$clarity), ordered = TRUE)
+  x$color   <- factor(x$color,   
+                      levels = levels(diamondLevels$color), ordered = TRUE)
   exp(predict(model, newdata = x))
 }
-
 
 # Publish the service
 
