@@ -63,8 +63,8 @@ head(dat)
 
 You can publish almost any R function as a web service in AzureML, subject to some input/output constraints.
 
-* Read the help for `?publish`
-* Try some of the examples in `?publish` or `?consume`
+* Read the help for `?publishWebService`
+* Try some of the examples in `?publishWebService` or `?consume`
 
 Here is a more complicated example showing how to create a function that takes ordered factors as input:
 
