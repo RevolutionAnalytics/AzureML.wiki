@@ -1,7 +1,9 @@
 
 # Getting started
 
-## 1. Installing the package
+## 1. Installing the package (and a zip program)
+
+### Installing from github
 
 To install the package directly from github, use:
 
@@ -10,6 +12,14 @@ To install the package directly from github, use:
 if(!require("devtools")) install.packages("devtools")
 devtools::install_github("RevolutionAnalytics/AzureML")
 ```
+
+### Installing a zip program (on windows)
+
+To publish web services, you need to have an external zip utility installed. This utility should be in the available in the path. See `?zip` for more details.
+
+On windows, it's sufficient to install [RTools](https://cran.r-project.org/bin/windows/Rtools/).
+
+Note: the utility should be called `zip`, since the R function `zip()` looks for a file called `zip` in the path. Thus, `publishWebservice()` may fail, even if you have a program like `7-zip` installed.
 
 ## 2. Find your AzureML credentials
 
